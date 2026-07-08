@@ -1,0 +1,114 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Biến CSS dùng chung ── */
+:root {
+  --black:        #1a1a1a;
+  --white:        #ffffff;
+  --gray-light:   #f5f5f5;
+  --gray-border:  #e8e8e8;
+  --gray-muted:   #999;
+  --accent:       #1a6c3c;
+  --radius-sm:    4px;
+  --radius-md:    8px;
+  --radius-pill:  9999px;
+  --transition:   all 0.25s ease;
+  --font-main:    'Nunito', sans-serif;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: #f8fafc;
+  color: var(--black);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Thanh điều hướng bên cạnh (Sidebar) ── */
+.sidebar {
+  width: 260px;
+  background-color: var(--black);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1000;
+}
+.sidebar-brand {
+  padding: 24px;
+  font-family: 'Paytone One', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #333;
+}
+.sidebar-brand span { color: #4ade80; }
+.sidebar-menu { list-style: none; padding: 20px 0; flex-grow: 1; }
+.sidebar-item a {
+  display: flex; align-items: center; padding: 14px 24px;
+  color: #aaa; text-decoration: none; font-weight: 600;
+  transition: var(--transition); gap: 12px; cursor: pointer;
+}
+.sidebar-item a:hover, .sidebar-item.active a {
+  color: var(--white); background-color: #262626;
+}
+.sidebar-item.active a { border-left: 4px solid #4ade80; }
+
+/* ── Vùng nội dung chính ── */
+.main-content { 
+  padding: 40px; 
+  min-height: 100vh;
+  margin-left: 260px; 
+}
+
+/* Ẩn các phần view không được active */
+.view-section { display: none; animation: fadeIn 0.3s ease; }
+.view-section.active-view { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.page-title { font-size: 28px; font-weight: 800; }
+
+/* ── Thẻ thống kê tổng quan ── */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px; }
+.stat-card { background: var(--white); padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--gray-border); display: flex; flex-direction: column; }
+.stat-label { font-size: 14px; color: var(--gray-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+.stat-value { font-size: 28px; font-weight: 800; }
+
+/* ── Khu vực bộ lọc và Bảng dữ liệu ── */
+.data-card { background: var(--white); border-radius: var(--radius-md); border: 1px solid var(--gray-border); box-shadow: 0 1px 3px rgba(0,0,0,0.02); margin-bottom: 30px; }
+.card-filters { padding: 20px 24px; border-bottom: 1px solid var(--gray-border); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.search-wrapper { position: relative; max-width: 320px; width: 100%; }
+.search-input { width: 100%; padding: 10px 16px; border: 1px solid var(--gray-border); border-radius: var(--radius-md); font-weight: 600; outline: none; }
+.filter-select { padding: 10px 16px; border: 1px solid var(--gray-border); border-radius: var(--radius-md); font-weight: 600; outline: none; background-color: var(--white); }
+
+.table-responsive { padding: 0; }
+.custom-table { width: 100%; margin-bottom: 0; vertical-align: middle; }
+.custom-table th { background: #f8fafc; padding: 16px 24px; font-weight: 700; color: #64748b; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px; border-bottom: 1px solid var(--gray-border); }
+.custom-table td { padding: 16px 24px; border-bottom: 1px solid var(--gray-border); }
+
+/* ── Nhãn Trạng Thái Chung ── */
+.badge-status { display: inline-block; padding: 4px 8px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; }
+.badge-status.instock, .badge-status.hoan-thanh { background: #dcfce7; color: #15803d; }
+.badge-status.outofstock, .badge-status.huy { background: #fee2e2; color: #b91c1c; }
+.badge-status.dang-giao { background: #e0f2fe; color: #0284c7; }
+.badge-status.cho-xu-ly { background: #fef3c7; color: #b45309; }
+
+/* ── Nhãn Danh Mục Sản Phẩm ── */
+.badge-cat { display: inline-block; padding: 3px 10px; border-radius: var(--radius-pill); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-cat.ao-phong  { background: #e8f5ed; color: var(--accent); }
+.badge-cat.ao-khoac  { background: #f0f4f8; color: #334155; }
+.badge-cat.quan      { background: #e8eeff; color: #2a4cc7; }
+.badge-cat.vay       { background: #fef3e8; color: #d9681a; }
+.badge-cat.do-boi    { background: #e0f2fe; color: #0284c7; }
+.badge-cat.phu-kien  { background: #f9e8fe; color: #8a2ac7; }
+.badge-cat.other     { background: var(--gray-light); color: #666; }
+
+.prod-img { width: 44px; height: 44px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--gray-border); }
+.btn-action { padding: 6px 12px; font-size: 13px; font-weight: 700; border-radius: var(--radius-sm); transition: var(--transition); }
+.btn-primary-custom { background: var(--black); color: var(--white); border: none; padding: 10px 20px; font-weight: 700; border-radius: var(--radius-md); transition: var(--transition); }
+.btn-primary-custom:hover { background: #333; color: var(--white); }

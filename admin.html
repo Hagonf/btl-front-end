@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FashionHub – Quản Trị Viên</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Paytone+One&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <link href="css/admin.css" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="sidebar-brand">FashionHub<span>.</span></div>
+    <ul class="sidebar-menu">
+      <li class="sidebar-item active" data-target="view-products"><a>Sản phẩm</a></li>
+      <li class="sidebar-item" data-target="view-orders"><a>Đơn hàng</a></li>
+      <li class="sidebar-item" data-target="view-customers"><a>Khách hàng</a></li>
+    </ul>
+    <div style="padding: 20px 24px; margin-top: auto; border-top: 1px solid #333;">
+      <a href="index.html" style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #262626; color: #4ade80; padding: 12px; border-radius: 8px; font-weight: 700; text-decoration: none; border: 1px solid #4ade80; transition: all 0.2s; box-shadow: 0 0 10px rgba(74, 222, 128, 0.1);">
+        Xem Cửa Hàng
+      </a>
+    </div>
+  </div>
+
+  <div class="main-content">
+
+    <div id="view-products" class="view-section active-view">
+      <div class="page-header">
+        <div class="page-title">Quản Lý Kho Hàng</div>
+        <button class="btn-primary-custom" data-bs-toggle="modal" data-bs-target="#productModal" id="btnAddNew">
+          + Thêm Sản Phẩm Mới
+        </button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Tổng số mặt hàng</span>
+          <span class="stat-value" id="statTotalItems">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Tổng lượng tồn kho</span>
+          <span class="stat-value" id="statTotalStock">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Hết hàng cần nhập</span>
+          <span class="stat-value text-danger" id="statOutOfStock">0</span>
+        </div>
+      </div>
+      <div class="data-card">
+        <div class="card-filters">
+          <div class="search-wrapper">
+            <input type="text" class="search-input" id="searchProduct" placeholder="Tìm tên sản phẩm..."/>
+          </div>
+          <select class="filter-select" id="filterCategory">
+            <option value="">Tất cả danh mục</option>
+            <option value="Áo Thun / Polo">Áo Thun / Polo</option>
+            <option value="Quần">Quần</option>
+            <option value="Váy / Đầm">Váy / Đầm</option>
+            <option value="Áo Khoác / Len">Áo Khoác / Len</option>
+            <option value="Đồ Bơi">Đồ Bơi</option>
+            <option value="Phụ Kiện">Phụ Kiện</option>
+          </select>
+        </div>
+        <div class="table-responsive">
+          <table class="table custom-table">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Ảnh</th>
+                <th>Tên sản phẩm</th>
+                <th>Danh mục</th>
+                <th>Giá niêm yết</th>
+                <th>Tồn kho</th>
+                <th>Trạng thái</th>
+                <th style="width: 160px; text-align: right;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-orders" class="view-section">
+      <div class="page-header">
+        <div class="page-title">Quản Lý Đơn Hàng</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Tổng Đơn Hàng</span>
+          <span class="stat-value" id="statTotalOrders">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Doanh Thu Dự Kiến</span>
+          <span class="stat-value text-success" id="statRevenue">0đ</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Đơn Chờ Xử Lý</span>
+          <span class="stat-value text-warning" id="statPendingOrders">0</span>
+        </div>
+      </div>
+      <div class="data-card">
+        <div class="card-filters">
+          <div class="search-wrapper">
+            <input type="text" class="search-input" id="searchOrder" placeholder="Tìm mã đơn hoặc tên khách..."/>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table custom-table">
+            <thead>
+              <tr>
+                <th>Mã Đơn</th>
+                <th>Khách Hàng</th>
+                <th>Ngày Đặt</th>
+                <th>Tổng Tiền</th>
+                <th>Trạng Thái</th>
+                <th style="text-align: right;">Hành Động</th>
+              </tr>
+            </thead>
+            <tbody id="orderTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-customers" class="view-section">
+      <div class="page-header">
+        <div class="page-title">Quản Lý Khách Hàng</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Tổng Khách Hàng</span>
+          <span class="stat-value" id="statTotalCustomers">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Khách Mới Trong Tháng</span>
+          <span class="stat-value text-primary">12</span>
+        </div>
+      </div>
+      <div class="data-card">
+        <div class="card-filters">
+          <div class="search-wrapper">
+            <input type="text" class="search-input" id="searchCustomer" placeholder="Tìm tên hoặc số điện thoại..."/>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table custom-table">
+            <thead>
+              <tr>
+                <th>Mã KH</th>
+                <th>Tên Khách Hàng</th>
+                <th>Email</th>
+                <th>Số Điện Thoại</th>
+                <th>Tổng Chi Tiêu</th>
+              </tr>
+            </thead>
+            <tbody id="customerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius: var(--radius-md);">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalTitle" style="font-weight:800;">Thêm Sản Phẩm</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="productForm">
+          <input type="hidden" id="fId"/>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label fw-bold">Tên sản phẩm</label>
+              <input type="text" class="form-control" id="fName" required/>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Danh mục sản phẩm</label>
+              <select class="form-control" id="fCategory" required>
+                <option value="">-- Chọn danh mục --</option>
+                <option value="Áo Thun / Polo">Áo Thun / Polo</option>
+                <option value="Quần">Quần</option>
+                <option value="Váy / Đầm">Váy / Đầm</option>
+                <option value="Áo Khoác / Len">Áo Khoác / Len</option>
+                <option value="Đồ Bơi">Đồ Bơi</option>
+                <option value="Phụ Kiện">Phụ Kiện</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Phân loại giới tính</label>
+              <select class="form-control" id="fGender" required>
+                <option value="Tất Cả">Tất Cả (Unisex)</option>
+                <option value="Nam">Nam</option>
+                <option value="Nữ">Nữ</option>
+              </select>
+            </div>
+            <div class="row mb-3">
+              <div class="col-6">
+                <label class="form-label fw-bold">Giá bán (đ)</label>
+                <input type="number" class="form-control" id="fPrice" min="0" required/>
+              </div>
+              <div class="col-6">
+                <label class="form-label fw-bold">Số lượng kho</label>
+                <input type="number" class="form-control" id="fStock" min="0" required/>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Đường dẫn ảnh (URL hoặc Thư mục Local)</label>
+              <input type="text" class="form-control" id="fImage" placeholder="Ví dụ: img/Polo_Nau.jpg" required/>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light fw-bold" data-bs-dismiss="modal">Hủy bỏ</button>
+            <button type="submit" class="btn btn-dark fw-bold">Lưu thông tin</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
